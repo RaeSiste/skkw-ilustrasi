@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ATAS, LAMAN, RUMAH, WARNA } from "@/lib/data";
+import { LAMAN, RUMAH, WARNA } from "@/lib/data";
 import { useMata } from "@/lib/mata";
 import { useLenis, useReduced } from "@/lib/motion";
 import JalurMata from "./JalurMata";
@@ -11,10 +11,10 @@ const Pautan = ({ kini }: { kini?: string }) => MENU.map(([h, t]) => <Link key={
 
 /** Rangka setiap halaman: menu, ringkasan mata, kandungan dan kaki laman. */
 export default function Laman({ children, className = "", jalur = true }: { children: React.ReactNode; className?: string; jalur?: boolean }) {
-  const { depan, terkini } = useMata(), kini = usePathname(), reduced = useReduced();
+  const { terkini } = useMata(), kini = usePathname(), reduced = useReduced();
   useLenis(reduced);
   return (
-    <div className={`bb lk ${className}`} data-rm={reduced} style={{ "--l": WARNA[depan.rumah], "--on": ATAS[depan.rumah] } as React.CSSProperties}>
+    <div className={`lk ${className}`}>
       <a className="langkau" href="#kandungan">Terus ke kandungan</a>
       <header className="bar">
         <Link className="jenama" href="/" aria-label={`${LAMAN.nama} ${LAMAN.singkatan}, halaman utama`}>

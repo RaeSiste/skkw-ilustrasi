@@ -2,6 +2,4 @@
 @source "../app";
 @source "../components";
 @import "lenis/dist/lenis.css";
-@import "@fontsource-variable/host-grotesk/wght.css";
-@import "./gaya/lama.css";
 @import "./gaya.css";

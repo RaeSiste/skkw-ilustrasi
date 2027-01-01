@@ -22,4 +22,3 @@ export default function SenaraiAcara() {
     </Laman>
   );
 }
-export { Tanda };
