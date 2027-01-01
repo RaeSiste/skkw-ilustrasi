@@ -1,11 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../app";
 @source "../components";
-@import "@fontsource-variable/host-grotesk/wght.css";
 @import "lenis/dist/lenis.css";
+@import "@fontsource-variable/host-grotesk/wght.css";
+@import "./gaya/lama.css";
 @import "./gaya.css";
-
-html { -webkit-text-size-adjust: 100%; background: #0a0b10; }
-body { margin: 0; overflow-x: clip; }
-button { cursor: pointer; }
-.num { font-variant-numeric: tabular-nums lining-nums; }
