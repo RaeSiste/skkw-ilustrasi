@@ -1,18 +1,25 @@
 "use client";
 import Link from "next/link";
 import { useMata } from "@/lib/mata";
+import Babak from "./Babak";
 import Laman from "./Laman";
-import Babak from "./Rajah";
+import { MataRingkas, Tanda } from "./Tanda";
+import "@/app/gaya/acara.css";
 
-export const Tanda = ({ status }: { status: string }) => <span className="tanda" data-live={status === "Sedang berlangsung"}>{status}</span>;
 export default function SenaraiAcara() {
   const { acara, susunan } = useMata(), rumah = susunan.map((h) => h.rumah);
   return (
     <Laman>
-      <div className="hl" style={{ paddingBottom: 0 }}>
-        <h1>Lima acara</h1>
-        <ol className="sa">{acara.map((a) => <li key={a.slug}><Babak jenis={a.babak} susunan={rumah} /><Link href={`/acara/${a.slug}`}><Tanda status={a.status} /><h2>{a.nama}</h2></Link></li>)}</ol>
-      </div>
+      <div className="kepala-hl"><h1>Lima acara</h1><p className="pendahulu">Mata daripada setiap acara dijumlahkan untuk menentukan kedudukan rumah.</p></div>
+      <ol className="sa2">
+        {acara.map((a) => (
+          <li key={a.slug}>
+            <Babak jenis={a.babak} susunan={rumah} />
+            <div className="sa2-teks"><Tanda status={a.status} /><h2><Link href={`/acara/${a.slug}`}>{a.nama}</Link></h2><p className="pendahulu">{a.ringkas}</p><MataRingkas acara={a} /></div>
+          </li>
+        ))}
+      </ol>
     </Laman>
   );
 }
+export { Tanda };
