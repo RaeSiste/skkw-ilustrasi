@@ -1,0 +1,7 @@
+/* Kedudukan */
+.kd2-atas { background: var(--langit); } .kd2-atas .kepala-hl { padding-bottom: 0; }
+.kd2 { --tt: clamp(210px, 30svh, 340px); --at: clamp(150px, min(18vw, 29svh), 270px); position: relative; height: calc(var(--tt) + var(--at) + 20px); overflow: hidden; margin-top: 20px; }
+.kd2 li { --v: var(--p); position: absolute; inset: 0 auto 0 0; width: 25%; transform: translateX(calc(var(--r) * 100%)); transition: transform .8s var(--licin); }
+.kd2-tiang { position: absolute; inset: auto 0 0; height: var(--tt); background: var(--h); transform-origin: 50% 100%; transform: scaleY(var(--v)); } .kd2-orang { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(calc(var(--v) * var(--tt) * -1)); }
+.kd2-orang .at-svg { height: var(--at); width: auto; margin: 0 auto; position: relative; left: -1%; } .kd2-teks { position: absolute; top: 100%; left: 0; right: 0; text-align: center; color: var(--o); padding-top: 12px; line-height: 1.15; } .kd2-teks strong { display: block; font: 700 clamp(1.0625rem, .9rem + .8vw, 1.625rem)/1.1 var(--tajuk); } .kd2-teks .num { display: block; font: 800 clamp(2.25rem, 1.3rem + 4.2vw, 5.5rem)/1 var(--tajuk); letter-spacing: -.02em; } .kd2-teks small { font-size: var(--t-kecil); display: block; margin-top: 4px; }
+.kd2-nota { padding: 20px var(--tepi); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .kd2-jadual { padding: clamp(32px, 4vw, 64px) var(--tepi) var(--seksyen); } .kd2-jadual .jd { margin-top: 28px; }

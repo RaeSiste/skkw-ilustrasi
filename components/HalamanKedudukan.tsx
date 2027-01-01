@@ -1,41 +1,39 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
 import { ATAS, RUMAH, WARNA, type Mata } from "@/lib/data";
-import { jumlah, useMata } from "@/lib/mata";
-import { gsap, useGSAP, useReduced } from "@/lib/motion";
+import { jumlah, rumusan, useMata } from "@/lib/mata";
+import Atlet from "./Atlet";
 import JadualMata from "./JadualMata";
 import Laman from "./Laman";
-import { Atlet } from "./Rajah";
-import { ButangCuba, Nombor } from "./Papan";
+import { ButangCuba, Nombor, useLorong } from "./Papan";
+import "@/app/gaya/kedudukan.css";
 
+const GAYA_TEMPAT = ["sorak", "tepuk", "lambai", "cekak"] as const;
+
+/** Kedudukan: empat tiang setinggi mata rumah, atlet setiap rumah berdiri di atasnya. */
 export default function HalamanKedudukan() {
-  const { acara, susunan, depan } = useMata(), reduced = useReduced(), root = useRef<HTMLDivElement>(null);
-  const kedua = susunan[1], beza = depan.mata - kedua.mata;
-  const total = Object.fromEntries(susunan.map((h) => [h.rumah, h.mata])) as Mata;
-  // Atlet mendarat di atas tiang pertama setiap kali rumah di tempat pertama bertukar.
-  useGSAP(() => {
-    if (reduced) return;
-    gsap.fromTo(".kd-atlet", { xPercent: -70, yPercent: -60, rotation: -14 }, { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.9, ease: "power3.out" });
-  }, { scope: root, dependencies: [depan.rumah, reduced] });
+  const { acara, susunan, depan } = useMata(), { tajuk, ayat } = rumusan(susunan);
+  const total = Object.fromEntries(susunan.map((h) => [h.rumah, h.mata])) as Mata, p = RUMAH.map((r) => total[r] / depan.mata), ref = useLorong(p);
   return (
     <Laman jalur={false}>
-      <div className="hl" ref={root}>
-        <h1>{depan.nama} mendahului</h1>
-        <p className="kd-ayat">{beza ? `${beza} mata di depan ${kedua.nama}.` : `Mata sama dengan ${kedua.nama}.`}</p>
-        <div className="kd-pentas" role="list" aria-label="Jumlah mata empat rumah, data contoh">
-          <div className="kd-atlet" aria-hidden="true"><Atlet jenis="lompat" /></div>
-          {RUMAH.map((r) => {
-            const h = susunan.find((x) => x.rumah === r)!, t = susunan.indexOf(h);
-            return <div key={r} role="listitem" className="kd-tiang" style={{ "--h": WARNA[r], "--o": ATAS[r], "--r": t, "--p": h.mata / depan.mata, order: t } as React.CSSProperties}><i /><div><strong>{h.nama}</strong><Nombor n={h.mata} /></div></div>;
+      <div className="kd2-atas">
+        <div className="kepala-hl"><h1>{tajuk}</h1><p className="pendahulu">{ayat}</p></div>
+        <ol className="kd2" data-lorong ref={ref} aria-label="Jumlah mata empat rumah, data contoh">
+          {RUMAH.map((r, i) => {
+            const t = susunan.findIndex((h) => h.rumah === r), h = susunan[t];
+            return (
+              <li key={r} style={{ "--h": WARNA[r], "--o": ATAS[r], "--r": t, "--p": p[i] } as React.CSSProperties}>
+                <div className="kd2-tiang" /><div className="kd2-orang"><Atlet rumah={r} gaya={GAYA_TEMPAT[h.tempat - 1]} /><div className="kd2-teks"><strong>{h.nama}</strong><Nombor n={h.mata} /><small>Tempat {h.tempat}</small></div></div>
+              </li>
+            );
           })}
-        </div>
-        <div className="bb-nota" style={{ paddingLeft: 0 }}><p>Data contoh</p><ButangCuba /></div>
-        <section className="kd-jadual">
-          <h2>Dari mana mata datang</h2>
-          <JadualMata tajuk="Mata setiap acara" jumlah={total} baris={acara.map((a) => ({ kunci: a.slug, nama: <Link href={`/acara/${a.slug}`}>{a.nama}</Link>, mata: jumlah(a) }))} />
-        </section>
+        </ol>
       </div>
+      <div className="kd2-nota"><p className="nota">Data contoh, bukan keputusan sebenar.</p><ButangCuba /></div>
+      <section className="kd2-jadual">
+        <h2>Mata daripada setiap acara</h2>
+        <JadualMata tajuk="Mata setiap rumah mengikut acara" jumlah={total} baris={acara.map((a) => ({ kunci: a.slug, nama: <Link href={`/acara/${a.slug}`}>{a.nama}</Link>, mata: jumlah(a) }))} />
+      </section>
     </Laman>
   );
 }
